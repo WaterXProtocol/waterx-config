@@ -182,9 +182,9 @@
       "upgrade_capability": "0x8faf7b3b3af5e53d940ea2f9efb6a8aa843a0bf43bb68fd61e4a424356c27872"
     },
     "waterx_prediction": {
-      "published_at": "0x842257f800decb84668282b372c4eecbee2a39da23a61e9e02a9af74f441f0fe",
+      "published_at": "0x6a7a7a7cba3b732f96b5f778d33507bd45483b55c8c5dafd77ab049c245f3de8",
       "original_id": "0x99be07b27dbbd846eec72213f0ec221b3e7d38c8bfdee3cbf578b9bfa5df3481",
-      "version": 7,
+      "version": 8,
       "upgrade_capability": "0x4455efe909425bf55247b18c8ca744f2c84d79a1e36b82cdf3cd5d20c96702b9"
     },
     "waterx_prediction_gift": {
@@ -712,7 +712,8 @@
         "WAL": "0x7e8e28d8f3951984b7bb109961216a5b0e156ab6309f6b3a9a4d78b565726576::wal::WAL"
       },
       "voucher_type_origins": [
-        "0x842257f800decb84668282b372c4eecbee2a39da23a61e9e02a9af74f441f0fe"
+        "0x842257f800decb84668282b372c4eecbee2a39da23a61e9e02a9af74f441f0fe",
+        "0x6a7a7a7cba3b732f96b5f778d33507bd45483b55c8c5dafd77ab049c245f3de8"
       ],
       "claimable_link_config": "0x39e9b1fa73e5a544acbe94409f6784c737ff5f64aab9094bbfa1043abc848eb2",
       "gift_admin_cap": "0xaf093dcf28e2f09efdc821d7f9837a0c0fa5e01943d88d116d899c65afbd4baa"
