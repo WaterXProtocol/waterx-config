@@ -28,7 +28,10 @@ for (const net of ["mainnet", "testnet"] as const) {
 }
 
 test("Voucher type origins survive parsing on both deployed networks", () => {
-  const origins = ["0x842257f800decb84668282b372c4eecbee2a39da23a61e9e02a9af74f441f0fe"];
+  const origins = [
+    "0x842257f800decb84668282b372c4eecbee2a39da23a61e9e02a9af74f441f0fe",
+    "0x6a7a7a7cba3b732f96b5f778d33507bd45483b55c8c5dafd77ab049c245f3de8",
+  ];
   const mainnetOrigins = ["0x9c455caf234cbb8ddba6ed87762e5e3fcc6f0ff84711a08331ab8ebccb5e0344"];
   const testnet = parseWaterxConfig(load("testnet.json"), "testnet");
   assert.equal(validateCanonical(load("testnet.json")), true);

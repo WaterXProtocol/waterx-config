@@ -518,6 +518,20 @@
       "digest": "FVDvJFvisFPKmzo59uNjVaa8quo4efpfVvqNoG9gMTET",
       "checkpoint": "406066169",
       "timestamp": "2026-11-13T15:11:21.061Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_prediction",
+      "action": "upgrade waterx_prediction v7→v8 (PACKAGE_VERSION 9: fixed-payout Parlay tickets and SystemBet batches — waterx-contract#176 head 94bc8af merged with main, PR not yet merged; waterx_prediction_gift not relinked) → 0x6a7a7a7cba3b732f96b5f778d33507bd45483b55c8c5dafd77ab049c245f3de8",
+      "digest": "6d6CMd8YtffWu73X3YcKkiGWYAa8iNyERrc5QAKy8XMQ",
+      "checkpoint": "412744405",
+      "timestamp": "2026-12-01T05:14:54.563Z"
+    },
+    {
+      "phase": "prediction.gates",
+      "action": "global_config::allow_version(9) on waterx_prediction GlobalConfig — gate {7, 8} → {7, 8, 9} (7 / 8 stay: waterx_prediction_gift and other consumers still link the v7 package)",
+      "digest": "8MoFPqPoUL9oMSYqu2xHXSSXyZQWBJF4VfgarYPzWGFk",
+      "checkpoint": "412807152",
+      "timestamp": "2026-12-01T09:01:32.374Z"
     }
   ],
   "package_publish": {

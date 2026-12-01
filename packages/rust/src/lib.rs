@@ -233,6 +233,7 @@ mod tests {
         let cfg = parse_waterx_config(&fixture("testnet.json"), Some("testnet")).unwrap();
         let expected = vec![
             "0x842257f800decb84668282b372c4eecbee2a39da23a61e9e02a9af74f441f0fe".to_owned(),
+            "0x6a7a7a7cba3b732f96b5f778d33507bd45483b55c8c5dafd77ab049c245f3de8".to_owned(),
         ];
         assert_eq!(cfg.objects.prediction.voucher_type_origins, expected);
         let out = serde_json::to_string(&cfg).unwrap();
