@@ -437,8 +437,10 @@ pub struct Supra {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Waterx {
-    /// The ONE home for enclave identity (object, cap, config, pubkey).
-    pub enclave: Enclave,
+    /// Required for legacy waterx_rule only. waterx_rule_v2 authenticates against the keys on
+    /// its shared Config, not enclave objects.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enclave: Option<Enclave>,
 
     /// Per-symbol quote-center feed list — the waterx_rule build knob. A symbol builds a
     /// `waterx_rule` leg (and a quote-center fetch) iff it is listed here, exactly as
@@ -447,12 +449,17 @@ pub struct Waterx {
     /// validation. Keys ⊆ `symbols`; entries carry no fields yet.
     pub feeds: HashMap<String, Feed>,
 
+    /// Key into packages: waterx_rule for enclave V1 or waterx_rule_v2 for the raw-key V2 ABI.
+    /// The package version number is not this discriminator.
     pub package: String,
 
+    /// Trusted shared Config object for the selected WaterX package, not the package ID. V2
+    /// leaf.config_id must match this value; never discover it from a signed response.
     pub rule_config_object: String,
 }
 
-/// The ONE home for enclave identity (object, cap, config, pubkey).
+/// Required for legacy waterx_rule only. waterx_rule_v2 authenticates against the keys on
+/// its shared Config, not enclave objects.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Enclave {
     pub cap: String,

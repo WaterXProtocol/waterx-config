@@ -180,9 +180,9 @@ Every package carries the same identity block (the map is uniform — new packag
 
 | field | type | required | notes |
 |---|---|---|---|
-| `package` | string | ✓ |  |
-| `rule_config_object` | suiId | ✓ |  |
-| `enclave` | object | ✓ | The ONE home for enclave identity (object, cap, config, pubkey). |
+| `package` | string | ✓ | Key into packages: waterx_rule for enclave V1 or waterx_rule_v2 for the raw-key V2 ABI. The package version number is not this discriminator. |
+| `rule_config_object` | suiId | ✓ | Trusted shared Config object for the selected WaterX package, not the package ID. V2 leaf.config_id must match this value; never discover it from a signed response. |
+| `enclave` | object |  | Required for legacy waterx_rule only. waterx_rule_v2 authenticates against the keys on its shared Config, not enclave objects. |
 | `feeds` | map<string, object> | ✓ | Per-symbol quote-center feed list — the waterx_rule build knob. A symbol builds a `waterx_rule` leg (and a quote-center fetch) iff it is listed here, exactly as `oracle_rules.pyth_lazer.lazer_feed_ids` gates the Lazer leg. Required on every network: an empty map (`{}`) keeps the rule published but fed nowhere; omitting the key fails validation. Keys ⊆ `symbols`; entries carry no fields yet. |
 
 #### `oracle_rules.waterx.feeds` — each entry
