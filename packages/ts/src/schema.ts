@@ -518,11 +518,17 @@ export default z
     }),
     oracle_rules: z.object({
       waterx: z.object({
-        package: z.string(),
+        package: z
+          .string()
+          .describe(
+            "Key into packages: waterx_rule for enclave V1 or waterx_rule_v2 for the raw-key V2 ABI. The package version number is not this discriminator.",
+          ),
         rule_config_object: z
           .string()
           .regex(new RegExp("^0x[0-9a-fA-F]{64}$"))
-          .describe("32-byte Sui object/package id."),
+          .describe(
+            "Trusted shared Config object for the selected WaterX package, not the package ID. V2 leaf.config_id must match this value; never discover it from a signed response.",
+          ),
         enclave: z
           .object({
             object: z
@@ -545,8 +551,9 @@ export default z
               ),
           })
           .describe(
-            "The ONE home for enclave identity (object, cap, config, pubkey).",
-          ),
+            "Required for legacy waterx_rule only. waterx_rule_v2 authenticates against the keys on its shared Config, not enclave objects.",
+          )
+          .optional(),
         feeds: z
           .record(z.object({}))
           .describe(

@@ -192,6 +192,18 @@ def infer(v, path, opt_used=None):
         for k, val in v.items():
             props[k] = infer(val, f"{path}/{k}", opt_used)
             req.append(k)
+        # The package key, not today's network snapshots, selects the WaterX
+        # proof ABI. Preserve the V1 enclave shape even after both networks
+        # point at V2 (which has no enclave object). Kept off the general
+        # optional-fields list: V1 documents must still carry all four fields.
+        if path == "oracle_rules/waterx":
+            if "enclave" not in props and v.get("package") != "waterx_rule_v2":
+                raise SystemExit("gen_schema: enclave required for legacy WaterX package")
+            props["enclave"] = {"type": "object", "properties": {
+                "object": dict(SUI_ID), "cap": dict(SUI_ID), "config": dict(SUI_ID),
+                "pubkey": {"type": "string"}},
+                "required": ["cap", "config", "object", "pubkey"], "additionalProperties": False}
+            req = [key for key in req if key != "enclave"]
         return {"type": "object", "properties": props,
                 "required": sorted(req), "additionalProperties": False}
     if isinstance(v, list):

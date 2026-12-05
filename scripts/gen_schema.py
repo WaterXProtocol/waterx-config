@@ -73,6 +73,12 @@ def generate(m, t):
         required=REQUIRED_TOP,
     )
     apply_constraints(schema, CONSTRAINTS)
+    waterx = schema["properties"]["oracle_rules"]["properties"]["waterx"]
+    # ajv enforces this conditional. The runtime parsers enforce the same
+    # rule after structural parsing because language generators vary in their
+    # support for conditional required properties.
+    waterx["if"] = {"properties": {"package": {"const": "waterx_rule_v2"}}}
+    waterx["else"] = {"properties": {"enclave": {}}, "required": ["enclave"]}
     assert_anchors(schema)
     return schema
 

@@ -31,6 +31,21 @@ def expect_exit(label, m, t, needle):
 build(copy.deepcopy(M), copy.deepcopy(T))
 print("  ok live instances build")
 
+# Regeneration must survive the first and final cutover, without removing the
+# legacy enclave schema while there are still pinned V1 documents to read.
+def v2(doc):
+    doc = copy.deepcopy(doc)
+    rule = doc["oracle_rules"]["waterx"]
+    rule["package"] = "waterx_rule_v2"
+    del rule["enclave"]
+    doc["packages"]["waterx_rule_v2"] = doc["packages"]["waterx_rule"]
+    return doc
+
+for m, t in [(M, v2(T)), (v2(M), v2(T))]:
+    rule_schema = build(m, t)["properties"]["oracle_rules"]["properties"]["waterx"]
+    assert "enclave" not in rule_schema["required"] and "enclave" in rule_schema["properties"]
+print("  ok mixed and V2-only snapshots preserve conditional V1 identity")
+
 # 2. Deleting a required field on ONE network must fail, not go optional
 #    (declared requiredness — review finding).
 t = copy.deepcopy(T)
