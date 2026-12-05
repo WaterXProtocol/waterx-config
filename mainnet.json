@@ -202,9 +202,9 @@
       "upgrade_capability": "0xc73a290cb8c3a00635ea91d64b0faf6cb5a41cb1f2e4e72f63f6a3c3e3d094f2"
     },
     "waterx_account": {
-      "published_at": "0x6cb6f3be75d37cd2b7db0e9fdac11b72ff0669765382cc9e00441d178b58bdbe",
+      "published_at": "0x327d57c444208e384915b34e9f90ce627e7b68f0adaad563e4bef08d06c24c90",
       "original_id": "0xe308bd40bd81aa42b9245e4b51b3fe63801c77c78a76be4ce5902aae549f7221",
-      "version": 2,
+      "version": 3,
       "upgrade_capability": "0x80a4247b73d6a704e003158d4384565c208f72103daaecb0d7cbebe06886da35",
       "mvr": {
         "name": "@waterx-protocol/account",
@@ -266,9 +266,9 @@
       }
     },
     "native_custody": {
-      "published_at": "0xb92ce2e086cd12366255695228fdb148b9f5af5e72ac74126fe23a64dcacf831",
+      "published_at": "0x1e41a996eea5150f409f5725a951331b29d3f569ed514a766ad6268e0b53bc3f",
       "original_id": "0xebd4336ac8d5a12fc7d314b84f8c06a8190dcdfc3c9ef4133ffb53e0aed3c70a",
-      "version": 4,
+      "version": 5,
       "upgrade_capability": "0xde3946cd9575f19bd02b77af1c4f2ec8a85bacd145bcfab2d43a8c62a24913f0",
       "mvr": {
         "name": "@waterx-protocol/native-custody",
@@ -282,9 +282,9 @@
       }
     },
     "wormhole_bridge": {
-      "published_at": "0x5df5483a84cba4c244e98ef6519c2358d690cd8316dc50f09278c709371f0ee9",
+      "published_at": "0xae895699660f07aac6fa050d86b39eb079685f7b4650a77c11078c4c9aefc70c",
       "original_id": "0xc6129ed341b014213284742d681766c48ea3cbb287f91685f0c0ccd608e17982",
-      "version": 3,
+      "version": 4,
       "upgrade_capability": "0x131b2e79dbdf2a8b7b728c70008443ed4fe55f077fcb227663a847df79ea41e8",
       "mvr": {
         "name": "@waterx-protocol/wormhole-bridge",
@@ -298,9 +298,9 @@
       }
     },
     "withdrawal_queue": {
-      "published_at": "0x5599b5f5de0d762920afb9158b1df8b3df84822394eecba617a6fbdf865b10cb",
+      "published_at": "0xef35d631952a0997279cc364c22434480a012b7ea574f039784302154bfe8d7d",
       "original_id": "0x257a2e2574ba118fb25ee2bb110db032a827a70e2b621dfc0005c8cffbc24a48",
-      "version": 5,
+      "version": 6,
       "upgrade_capability": "0x43a8a34d356baf96ad64be205a96bb072e8e4304271a95657e474f62358a6163",
       "mvr": {
         "name": "@waterx-protocol/withdrawal-queue",
@@ -314,9 +314,9 @@
       }
     },
     "waterx_prediction": {
-      "published_at": "0x9c455caf234cbb8ddba6ed87762e5e3fcc6f0ff84711a08331ab8ebccb5e0344",
+      "published_at": "0xccb54ed9d03bec958f365b77aa231ab05f33ce1e1b6f9a9e7f32bb9f620aabca",
       "original_id": "0xa5cfafe6660a8bf37eedf1a09dba633048da374c30b835668473689668f9ef57",
-      "version": 9,
+      "version": 11,
       "upgrade_capability": "0x168e6d530c04a595736b4269d5100cb2d2df893b8ec629a6603b369992f5ae4a",
       "mvr": {
         "name": "@waterx-protocol/prediction",
@@ -330,9 +330,9 @@
       }
     },
     "waterx_prediction_gift": {
-      "published_at": "0x033677bf5721dcd37b9656ae5bd149ee71d38a44a6ce0eee9db4a83810aceaad",
+      "published_at": "0x9f9ece891dc83a43c014f53e5e1bdb7482f551dfeac287181b6aa37b8654b468",
       "original_id": "0x6f279e417396f0c1a2e003f2508f2da38bed7e1bfd275f2a897ca0edd671929e",
-      "version": 5,
+      "version": 6,
       "upgrade_capability": "0xdb55427e26d4642a462d69aebce48b6973b7c090ba8793b89667dc931c97c06a"
     },
     "usd_credit": {
@@ -793,7 +793,8 @@
       },
       "claimable_link_config": "0x97e49c1f0abe8a09867698d99dd8cde18b75f085bd6615644f74f9165cbc9cd9",
       "voucher_type_origins": [
-        "0x9c455caf234cbb8ddba6ed87762e5e3fcc6f0ff84711a08331ab8ebccb5e0344"
+        "0x9c455caf234cbb8ddba6ed87762e5e3fcc6f0ff84711a08331ab8ebccb5e0344",
+        "0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1"
       ],
       "gift_admin_cap": "0x5493191ef3a5cfaa859f1a07b9ef277e75aa3d41edfcc9569aba8eae02c6655c"
     },

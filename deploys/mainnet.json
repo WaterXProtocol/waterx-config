@@ -329,6 +329,34 @@
       "digest": "HTpLgosTEWPqy3TS5aRrmsvmjPPBDM8JUguLoj8TSns7",
       "checkpoint": "349300526",
       "timestamp": "2026-11-26T04:54:46.345Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_prediction",
+      "action": "upgrade waterx_prediction v9→v10 (PACKAGE_VERSION 9: fixed-payout Parlay tickets and SystemBet batches) → 0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1. This package defines the Parlay and SystemBet events and VoucherParlayPositionSettled. GlobalConfig allows versions 8 and 9 at verification time.",
+      "digest": "818y246MwWo57bL1Hqpq9SZWZBHJoK9ddGCKb5o53bkC",
+      "checkpoint": "352182473",
+      "timestamp": "2026-12-04T06:31:53.097Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_account",
+      "action": "upgrade waterx_account v2→v3 (PACKAGE_VERSION 3: per-account freeze_account / unfreeze_account and withdraw_account_by_admin — waterx-contract#178) → 0x327d57c444208e384915b34e9f90ce627e7b68f0adaad563e4bef08d06c24c90 — M2 0x17feaf03…; same PTB sets the AccountRegistry gate: allow 3 / disallow 2 → {3}, so every package still linked against waterx_account v2 aborts EInvalidVersion on its account calls until it is relinked",
+      "digest": "BwxmQh9Aj6tMjzyjya5LkPDsPqQkBGHqYnvNDyoPrKpD",
+      "checkpoint": "352603216",
+      "timestamp": "2026-12-05T10:07:03.326Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_prediction",
+      "action": "upgrade waterx_prediction v10→v11 (PACKAGE_VERSION 11: relink onto waterx_account v3 0x327d57c4…, no other source change) → 0xccb54ed9d03bec958f365b77aa231ab05f33ce1e1b6f9a9e7f32bb9f620aabca — M2 0x17feaf03…; same PTB allows version 11 on the prediction GlobalConfig → {8, 9, 11} and sets the WaterxRule weight to 0 on all 13 aggregators that carried it (DOGEUSD keeps PythLazerRule; EURUSD, USDJPY, ETHBTC, SUIBTC, LITHYPE, SUISOL, HYPEBTC, SOLETH, SUIAPT, SUIETH, SUIWAL, SUIDEEP are left with no weighted rule)",
+      "digest": "FAae4uTkGyQYexWsc4FBnJbFtZwKVKL2wHy2ijiNaxHL",
+      "checkpoint": "352611602",
+      "timestamp": "2026-12-05T10:41:29.673Z"
+    },
+    {
+      "phase": "1.upgrade:native_custody+wormhole_bridge+withdrawal_queue+waterx_prediction_gift",
+      "action": "relink onto waterx_account v3 0x327d57c4…, PACKAGE_VERSION raised to the on-chain version: native_custody v4→v5 (PACKAGE_VERSION 5) → 0x1e41a996eea5150f409f5725a951331b29d3f569ed514a766ad6268e0b53bc3f; wormhole_bridge v3→v4 (4) → 0xae895699660f07aac6fa050d86b39eb079685f7b4650a77c11078c4c9aefc70c; withdrawal_queue v5→v6 (6) → 0xef35d631952a0997279cc364c22434480a012b7ea574f039784302154bfe8d7d; waterx_prediction_gift v5→v6 (6, also onto waterx_prediction v11) → 0x9f9ece891dc83a43c014f53e5e1bdb7482f551dfeac287181b6aa37b8654b468 — M2 0x17feaf03…; same PTB moves the gates: native_custody add 5 → {4, 5} and withdrawal_queue add 6 / remove 4 → {6} on all four credit registries and their vaults / queues, wormhole_bridge add 4 → {3, 4} on the USD registry and the Bridge, gift ClaimableLinkConfig allow 6 / disallow 4 → {6}, prediction GlobalConfig disallow 8 and 9 → {11}. withdrawal_queue v6 is linked against native_custody v4 and wormhole_bridge v3, so custody 4 and bridge 3 stay allowed",
+      "digest": "2kNNUjrXKHkKXvEhVJnUiXvr382uMGXMRC2eZUXzoxUU",
+      "checkpoint": "352637438",
+      "timestamp": "2026-12-05T12:25:38.184Z"
     }
   ],
   "package_publish": {
