@@ -202,9 +202,9 @@
       "upgrade_capability": "0xc73a290cb8c3a00635ea91d64b0faf6cb5a41cb1f2e4e72f63f6a3c3e3d094f2"
     },
     "waterx_account": {
-      "published_at": "0x6cb6f3be75d37cd2b7db0e9fdac11b72ff0669765382cc9e00441d178b58bdbe",
+      "published_at": "0x327d57c444208e384915b34e9f90ce627e7b68f0adaad563e4bef08d06c24c90",
       "original_id": "0xe308bd40bd81aa42b9245e4b51b3fe63801c77c78a76be4ce5902aae549f7221",
-      "version": 2,
+      "version": 3,
       "upgrade_capability": "0x80a4247b73d6a704e003158d4384565c208f72103daaecb0d7cbebe06886da35",
       "mvr": {
         "name": "@waterx-protocol/account",
@@ -314,9 +314,9 @@
       }
     },
     "waterx_prediction": {
-      "published_at": "0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1",
+      "published_at": "0xccb54ed9d03bec958f365b77aa231ab05f33ce1e1b6f9a9e7f32bb9f620aabca",
       "original_id": "0xa5cfafe6660a8bf37eedf1a09dba633048da374c30b835668473689668f9ef57",
-      "version": 10,
+      "version": 11,
       "upgrade_capability": "0x168e6d530c04a595736b4269d5100cb2d2df893b8ec629a6603b369992f5ae4a",
       "mvr": {
         "name": "@waterx-protocol/prediction",

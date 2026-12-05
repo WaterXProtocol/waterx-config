@@ -336,6 +336,20 @@
       "digest": "818y246MwWo57bL1Hqpq9SZWZBHJoK9ddGCKb5o53bkC",
       "checkpoint": "352182473",
       "timestamp": "2026-12-04T06:31:53.097Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_account",
+      "action": "upgrade waterx_account v2→v3 (PACKAGE_VERSION 3: per-account freeze_account / unfreeze_account and withdraw_account_by_admin — waterx-contract#178) → 0x327d57c444208e384915b34e9f90ce627e7b68f0adaad563e4bef08d06c24c90 — M2 0x17feaf03…; same PTB sets the AccountRegistry gate: allow 3 / disallow 2 → {3}, so every package still linked against waterx_account v2 aborts EInvalidVersion on its account calls until it is relinked",
+      "digest": "BwxmQh9Aj6tMjzyjya5LkPDsPqQkBGHqYnvNDyoPrKpD",
+      "checkpoint": "352603216",
+      "timestamp": "2026-12-05T10:07:03.326Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_prediction",
+      "action": "upgrade waterx_prediction v10→v11 (PACKAGE_VERSION 11: relink onto waterx_account v3 0x327d57c4…, no other source change) → 0xccb54ed9d03bec958f365b77aa231ab05f33ce1e1b6f9a9e7f32bb9f620aabca — M2 0x17feaf03…; same PTB allows version 11 on the prediction GlobalConfig → {8, 9, 11} and sets the WaterxRule weight to 0 on all 13 aggregators that carried it (DOGEUSD keeps PythLazerRule; EURUSD, USDJPY, ETHBTC, SUIBTC, LITHYPE, SUISOL, HYPEBTC, SOLETH, SUIAPT, SUIETH, SUIWAL, SUIDEEP are left with no weighted rule)",
+      "digest": "FAae4uTkGyQYexWsc4FBnJbFtZwKVKL2wHy2ijiNaxHL",
+      "checkpoint": "352611602",
+      "timestamp": "2026-12-05T10:41:29.673Z"
     }
   ],
   "package_publish": {
