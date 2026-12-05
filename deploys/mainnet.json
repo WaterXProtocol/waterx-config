@@ -329,6 +329,13 @@
       "digest": "HTpLgosTEWPqy3TS5aRrmsvmjPPBDM8JUguLoj8TSns7",
       "checkpoint": "349300526",
       "timestamp": "2026-11-26T04:54:46.345Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_prediction",
+      "action": "upgrade waterx_prediction v9→v10 (PACKAGE_VERSION 9: fixed-payout Parlay tickets and SystemBet batches) → 0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1. This package defines the Parlay and SystemBet events and VoucherParlayPositionSettled. GlobalConfig allows versions 8 and 9 at verification time.",
+      "digest": "818y246MwWo57bL1Hqpq9SZWZBHJoK9ddGCKb5o53bkC",
+      "checkpoint": "352182473",
+      "timestamp": "2026-12-04T06:31:53.097Z"
     }
   ],
   "package_publish": {
