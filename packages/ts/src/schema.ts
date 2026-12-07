@@ -478,6 +478,18 @@ export default z
           .string()
           .regex(new RegExp("^0x[0-9a-fA-F]{64}$"))
           .describe("32-byte Sui object/package id."),
+        parlay_type_origins: z
+          .array(
+            z
+              .string()
+              .regex(new RegExp("^0x[0-9a-fA-F]{64}$"))
+              .describe("32-byte Sui object/package id."),
+          )
+          .min(1)
+          .describe(
+            "Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled events. Include the verified list only on networks where Parlay indexing is enabled. Publication checkpoints belong in the deployment ledger.",
+          )
+          .optional(),
       }),
       usd: z.object({
         metadata_cap: z

@@ -590,8 +590,17 @@
             },
             "gift_admin_cap": {
               "$ref": "#/$defs/suiId"
+            },
+            "parlay_type_origins": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/suiId"
+              },
+              "description": "Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled events. Include the verified list only on networks where Parlay indexing is enabled. Publication checkpoints belong in the deployment ledger.",
+              "minItems": 1
             }
           },
+          "additionalProperties": false,
           "required": [
             "admin_cap",
             "claimable_link_config",
@@ -600,8 +609,7 @@
             "market_registries",
             "settlement_coin_types",
             "voucher_type_origins"
-          ],
-          "additionalProperties": false
+          ]
         },
         "usd": {
           "type": "object",

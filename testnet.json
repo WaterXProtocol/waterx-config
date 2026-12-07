@@ -711,6 +711,9 @@
         "DEEP": "0xf6cd7dfe0f1838a58676991f25e3d76768437f68fe31b0fba628f1a4e381b1f1::deep::DEEP",
         "WAL": "0x7e8e28d8f3951984b7bb109961216a5b0e156ab6309f6b3a9a4d78b565726576::wal::WAL"
       },
+      "parlay_type_origins": [
+        "0x6a7a7a7cba3b732f96b5f778d33507bd45483b55c8c5dafd77ab049c245f3de8"
+      ],
       "voucher_type_origins": [
         "0x842257f800decb84668282b372c4eecbee2a39da23a61e9e02a9af74f441f0fe",
         "0x6a7a7a7cba3b732f96b5f778d33507bd45483b55c8c5dafd77ab049c245f3de8"
