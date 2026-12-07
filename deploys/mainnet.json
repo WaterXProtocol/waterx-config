@@ -357,6 +357,20 @@
       "digest": "2kNNUjrXKHkKXvEhVJnUiXvr382uMGXMRC2eZUXzoxUU",
       "checkpoint": "352637438",
       "timestamp": "2026-12-05T12:25:38.184Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_perp",
+      "action": "upgrade waterx_perp v4→v5 (PACKAGE_VERSION 5: relink onto waterx_account v3 0x327d57c4…, AdminCap recovery setters for the funding and borrow indexes, AdminCap donate, bounded funding and borrow accrual — waterx-contract#183) → 0x61c77d83e32ed9c65c3a49a184a57d801a84affc9570caa86d60b0ae41e5fd76 — M2 0x17feaf03…; same PTB moves the gates: perp GlobalConfig, WLP pool and market registry allow 5 / disallow 4 → {5}, so callers still on the v4 package abort EInvalidVersion",
+      "digest": "7bCsWPaAJZrYcmSyFQoCW5Ut4VkYk9AuRLqPFyT7errL",
+      "checkpoint": "353257932",
+      "timestamp": "2026-12-07T05:54:50.744Z"
+    },
+    {
+      "phase": "oracle_rule.enclave",
+      "action": "WaterxRule enclave: update_pcrs on EnclaveConfig 0xba1f2058… replaces the all-zero PCRs with unmatchable digests and raises the config version 0→1, which invalidates every Enclave registered before it (including 0x7c301232…); register_enclave_by_admin re-registers the same signer key b8f5f5b2… as Enclave 0x1dd866839c8a859f415872340cc656f9dc8c58cc41e4d0d50a08dfe9bdf88147 — M2 0x17feaf03…. WaterxRule is still weighted 0 on every aggregator",
+      "digest": "D1ss3DhHPCkLibCrVNA7c9RCQkvvQgYGnFKJW7gobADT",
+      "checkpoint": "353297634",
+      "timestamp": "2026-12-07T08:36:03.009Z"
     }
   ],
   "package_publish": {
