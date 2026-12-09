@@ -796,6 +796,9 @@
         "0x9c455caf234cbb8ddba6ed87762e5e3fcc6f0ff84711a08331ab8ebccb5e0344",
         "0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1"
       ],
+      "parlay_type_origins": [
+        "0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1"
+      ],
       "gift_admin_cap": "0x5493191ef3a5cfaa859f1a07b9ef277e75aa3d41edfcc9569aba8eae02c6655c"
     },
     "usd": {
