@@ -474,10 +474,6 @@ export default z
           .describe(
             "Defining package ids of Predict Voucher event types, used by event indexers. These are immutable type origins, not necessarily the first package original_id or the latest published_at. Required on both networks now that Voucher is deployed on both; the list must be non-empty. Publication checkpoints belong in the deployment ledger, not this runtime field.",
           ),
-        gift_admin_cap: z
-          .string()
-          .regex(new RegExp("^0x[0-9a-fA-F]{64}$"))
-          .describe("32-byte Sui object/package id."),
         parlay_type_origins: z
           .array(
             z
@@ -487,9 +483,12 @@ export default z
           )
           .min(1)
           .describe(
-            "Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled events. Include the verified list only on networks where Parlay indexing is enabled. Publication checkpoints belong in the deployment ledger.",
-          )
-          .optional(),
+            "Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled events. Publication checkpoints belong in the deployment ledger.",
+          ),
+        gift_admin_cap: z
+          .string()
+          .regex(new RegExp("^0x[0-9a-fA-F]{64}$"))
+          .describe("32-byte Sui object/package id."),
       }),
       usd: z.object({
         metadata_cap: z
