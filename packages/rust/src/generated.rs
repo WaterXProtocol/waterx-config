@@ -308,10 +308,8 @@ pub struct Prediction {
     pub market_registries: HashMap<String, String>,
 
     /// Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled
-    /// events. Include the verified list only on networks where Parlay indexing is enabled.
-    /// Publication checkpoints belong in the deployment ledger.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub parlay_type_origins: Option<Vec<String>>,
+    /// events. Publication checkpoints belong in the deployment ledger.
+    pub parlay_type_origins: Vec<String>,
 
     pub settlement_coin_types: HashMap<String, String>,
 
