@@ -24,6 +24,7 @@ pub enum ConfigError {
     /// "2" from a templating layer, or a fractional/overflowing number).
     UnsupportedVersion(Option<i64>),
     NetworkMismatch { expected: String, got: String },
+    InvalidWaterxRule,
     /// The base URL is a forbidden source (raw.githubusercontent.com is
     /// rate-limited and banned by the repo README — same guard as the TS loader).
     #[cfg(feature = "fetch")]
@@ -43,6 +44,7 @@ impl std::fmt::Display for ConfigError {
             ConfigError::NetworkMismatch { expected, got } => {
                 write!(f, "network mismatch: asked for {expected}, document says {got}")
             }
+            ConfigError::InvalidWaterxRule => write!(f, "WaterX rule needs its referenced package and, for V1, enclave identity"),
             #[cfg(feature = "fetch")]
             ConfigError::ForbiddenSource(base) => write!(
                 f,
@@ -87,6 +89,10 @@ pub fn parse_waterx_config(json: &str, expect_network: Option<&str>) -> Result<W
         if got != expected {
             return Err(ConfigError::NetworkMismatch { expected: expected.into(), got: got.into() });
         }
+    }
+    let rule = &cfg.oracle_rules.waterx;
+    if !cfg.packages.contains_key(&rule.package) || (rule.package != "waterx_rule_v2" && rule.enclave.is_none()) {
+        return Err(ConfigError::InvalidWaterxRule);
     }
     Ok(cfg)
 }
@@ -224,6 +230,18 @@ mod tests {
             // published_at is a REQUIRED String now (identity trio; review finding)
             assert!(wr.published_at.starts_with("0x"));
         }
+    }
+
+    #[test]
+    fn waterx_v2_needs_its_own_package_but_no_enclave() {
+        let mut doc: serde_json::Value = serde_json::from_str(&fixture("testnet.json")).unwrap();
+        doc["oracle_rules"]["waterx"].as_object_mut().unwrap().remove("enclave");
+        assert!(matches!(parse_waterx_config(&doc.to_string(), None), Err(ConfigError::InvalidWaterxRule)));
+        doc["oracle_rules"]["waterx"]["package"] = serde_json::json!("waterx_rule_v2");
+        assert!(matches!(parse_waterx_config(&doc.to_string(), None), Err(ConfigError::InvalidWaterxRule)));
+        doc["packages"]["waterx_rule_v2"] = doc["packages"]["waterx_rule"].clone();
+        let cfg = parse_waterx_config(&doc.to_string(), None).unwrap();
+        assert!(cfg.oracle_rules.waterx.enclave.is_none());
     }
 
     /// Type origins are distinct from transaction-call targets and required

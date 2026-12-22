@@ -78,6 +78,9 @@ export function runChecks(registry, exceptions, docs) {
 
   for (const net of NETWORKS) {
     const doc = docs[net];
+    const rule = doc.oracle_rules?.waterx;
+    if (rule && !Object.hasOwn(doc.packages ?? {}, rule.package))
+      fail(`${net}: oracle_rules.waterx.package does not resolve to a packages entry`);
     const universe = new Set(Object.keys(doc.symbols ?? {}));
     const declared = exceptions[net] ?? {};
     for (const id of Object.keys(declared)) {
