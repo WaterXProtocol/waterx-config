@@ -797,7 +797,8 @@
         "0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1"
       ],
       "parlay_type_origins": [
-        "0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1"
+        "0x4caef412479071c5b457866719897b98289c4b4bd199c66fd29e454b1c3aa4b1",
+        "0x207be21b81f9ae0f9a08dea21a36b10b3be33bb7f5a0aa1b3a3608b7d87aed74"
       ],
       "gift_admin_cap": "0x5493191ef3a5cfaa859f1a07b9ef277e75aa3d41edfcc9569aba8eae02c6655c"
     },
