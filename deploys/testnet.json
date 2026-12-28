@@ -532,6 +532,27 @@
       "digest": "8MoFPqPoUL9oMSYqu2xHXSSXyZQWBJF4VfgarYPzWGFk",
       "checkpoint": "412807152",
       "timestamp": "2026-12-01T09:01:32.374Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_prediction",
+      "action": "upgrade waterx_prediction v8→v9 (PACKAGE_VERSION 12: keeper confirmations and cancellations bound to close order IDs for single, Parlay and SystemBet cashouts — waterx-contract#185) → 0x92e3ad3ea964b1194f8fe4abc8b3f9428db23c94d822aec0733508775a96cec4",
+      "digest": "5Xz1TcxRU3usj1zLoMS7y8cjW9DMdM2TpLTxpKRrhQqB",
+      "checkpoint": "420771059",
+      "timestamp": "2026-12-22T09:32:20.813Z"
+    },
+    {
+      "phase": "prediction.gates",
+      "action": "global_config::allow_version(12) and disallow_version(7 / 8 / 9) on waterx_prediction GlobalConfig — gate {7, 8, 9} → {12}; the disallows were reverted four minutes later in Bd82Y2Xz… because waterx_prediction_gift v4 links the PACKAGE_VERSION-8 build",
+      "digest": "9kSkiNGS3zoXsz3tMwHzPwqMppzamHKUAqWugfUJ17Nz",
+      "checkpoint": "420775430",
+      "timestamp": "2026-12-22T09:49:33.678Z"
+    },
+    {
+      "phase": "1.upgrade:waterx_prediction_gift",
+      "action": "upgrade waterx_prediction_gift v4→v5 (PACKAGE_VERSION 6: relinked onto waterx_prediction v9 0x92e3ad3e…, no other source change) → 0x7ece3b92429d408a9708df7a88074f271d30a0a587c65ecfb2d49784397913f5; same PTB allows version 6 on ClaimableLinkConfig → {4, 6} and re-allows 7 / 8 / 9 on the prediction GlobalConfig → {7, 8, 9, 12}",
+      "digest": "Bd82Y2XzKBnhMKNXqk4YLQPgGb8VC5bxA2XYaMtTRTj7",
+      "checkpoint": "420776487",
+      "timestamp": "2026-12-22T09:53:39.091Z"
     }
   ],
   "package_publish": {
