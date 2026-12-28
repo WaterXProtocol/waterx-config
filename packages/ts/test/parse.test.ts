@@ -15,6 +15,19 @@ const load = (rel: string): any => {
 };
 const validateCanonical = new Ajv2020().compile(load("schema/waterx-config.schema.json"));
 
+test("only V2 can omit enclave; a reference must resolve to a published package", () => {
+  const doc = load("testnet.json");
+  const rule = doc.oracle_rules.waterx;
+  delete rule.enclave;
+  assert.equal(validateCanonical(doc), false);
+  assert.throws(() => parseWaterxConfig(doc));
+  rule.package = "waterx_rule_v2";
+  assert.throws(() => parseWaterxConfig(doc));
+  doc.packages.waterx_rule_v2 = structuredClone(doc.packages.waterx_rule);
+  assert.equal(validateCanonical(doc), true);
+  assert.equal(parseWaterxConfig(doc).oracle_rules.waterx.rule_config_object, rule.rule_config_object);
+});
+
 for (const net of ["mainnet", "testnet"] as const) {
   test(`${net}.json parses`, () => {
     const cfg = parseWaterxConfig(load(`${net}.json`), net);

@@ -127,5 +127,10 @@ export function parseWaterxConfig(doc: unknown, expectNetwork?: Network): Waterx
   if (expectNetwork && parsed.data.network !== expectNetwork) {
     throw new WaterxConfigError(`network mismatch: asked for ${expectNetwork}, document says ${parsed.data.network}`);
   }
+  const rule = parsed.data.oracle_rules.waterx;
+  if (!Object.hasOwn(parsed.data.packages, rule.package) ||
+      (rule.package !== "waterx_rule_v2" && !rule.enclave)) {
+    throw new WaterxConfigError("WaterX rule needs its referenced package and, for V1, enclave identity");
+  }
   return parsed.data;
 }
