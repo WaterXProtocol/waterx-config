@@ -151,6 +151,7 @@ Every package carries the same identity block (the map is uniform — new packag
 | `claimable_link_config` | suiId | ✓ |  |
 | `voucher_type_origins` | array<suiId> | ✓ | Defining package ids of Predict Voucher event types, used by event indexers. These are immutable type origins, not necessarily the first package original_id or the latest published_at. Required on both networks now that Voucher is deployed on both; the list must be non-empty. Publication checkpoints belong in the deployment ledger, not this runtime field. |
 | `parlay_type_origins` | array<suiId> | ✓ | Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled events. Publication checkpoints belong in the deployment ledger. |
+| `force_close_type_origins` | array<suiId> |  | Immutable defining package IDs for PositionForceClosed. Omit on networks where the event type has not been published. |
 | `gift_admin_cap` | suiId | ✓ |  |
 
 ### `objects.usd`

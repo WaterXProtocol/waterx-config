@@ -50,6 +50,7 @@ CONSTRAINTS = {
     # annotate() gives it precedence).
     "oracle_rules/waterx/enclave/pubkey": {"pattern": "^[0-9a-fA-F]{64}$"},
     "objects/prediction/parlay_type_origins": {"minItems": 1},
+    "objects/prediction/force_close_type_origins": {"minItems": 1},
     "objects/prediction/voucher_type_origins": {"minItems": 1},
 }
 
