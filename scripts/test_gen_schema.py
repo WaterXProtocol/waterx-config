@@ -103,4 +103,12 @@ assert "voucher_type_origins" in M["objects"]["prediction"]
 assert "voucher_type_origins" in T["objects"]["prediction"]
 print("  ok voucher type origins are required, non-empty arrays of full package ids")
 
+# A network can omit the forced-close event origin until its package is published.
+force_origins = prediction["properties"]["force_close_type_origins"]
+assert "force_close_type_origins" not in prediction["required"]
+assert force_origins["type"] == "array" and force_origins["minItems"] == 1
+assert force_origins["items"] == {"$ref": "#/$defs/suiId"}
+assert M["objects"]["prediction"]["force_close_type_origins"]
+print("  ok forced-close origins are optional, non-empty arrays of full package ids")
+
 print("test_gen_schema: all guarantees hold")

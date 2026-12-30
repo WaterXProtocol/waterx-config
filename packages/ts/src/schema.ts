@@ -485,6 +485,18 @@ export default z
           .describe(
             "Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled events. Publication checkpoints belong in the deployment ledger.",
           ),
+        force_close_type_origins: z
+          .array(
+            z
+              .string()
+              .regex(new RegExp("^0x[0-9a-fA-F]{64}$"))
+              .describe("32-byte Sui object/package id."),
+          )
+          .min(1)
+          .describe(
+            "Immutable defining package IDs for PositionForceClosed. Omit on networks where the event type has not been published.",
+          )
+          .optional(),
         gift_admin_cap: z
           .string()
           .regex(new RegExp("^0x[0-9a-fA-F]{64}$"))

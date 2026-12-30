@@ -301,6 +301,11 @@ pub struct Prediction {
 
     pub claimable_link_config: String,
 
+    /// Immutable defining package IDs for PositionForceClosed. Omit on networks where the event
+    /// type has not been published.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub force_close_type_origins: Option<Vec<String>>,
+
     pub gift_admin_cap: String,
 
     pub global_config: String,

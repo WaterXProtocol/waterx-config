@@ -596,10 +596,19 @@
               "description": "Immutable defining package IDs for Parlay, SystemBet, and VoucherParlayPositionSettled events. Publication checkpoints belong in the deployment ledger.",
               "minItems": 1
             },
+            "force_close_type_origins": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/suiId"
+              },
+              "description": "Immutable defining package IDs for PositionForceClosed. Omit on networks where the event type has not been published.",
+              "minItems": 1
+            },
             "gift_admin_cap": {
               "$ref": "#/$defs/suiId"
             }
           },
+          "additionalProperties": false,
           "required": [
             "admin_cap",
             "claimable_link_config",
@@ -609,8 +618,7 @@
             "parlay_type_origins",
             "settlement_coin_types",
             "voucher_type_origins"
-          ],
-          "additionalProperties": false
+          ]
         },
         "usd": {
           "type": "object",
